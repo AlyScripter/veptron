@@ -1,0 +1,35 @@
+# Rust build artifacts (~14 GB)
+/target/
+target/
+**/*.rs.bk
+*.pdb
+*.exe
+
+# Environment & secrets (NEVER commit)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# IDE & OS files
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+
+# Runtime logs, recordings & local caches
+logs/
+recordings/
+cache/
+trt_cache/
+*.csv
+*.bag
+
+# Large AI model weights & TensorRT engines (too large for GitHub)
+*.onnx
+*.onnx.data
+*.trt
+*.engine
+*.plan

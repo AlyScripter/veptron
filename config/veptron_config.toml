@@ -1,0 +1,15 @@
+theme_dark = false
+source_mode = "DirectRosbag"
+ros_ws_url = "ws://localhost:9090"
+camera_mjpeg_url = "http://localhost:8080/stream?topic=/zed2i/zed_node/left/image_rect_color"
+use_native_ros1 = false
+last_bag_path = 'D:\KULIAH SMT 7\MAGANG\dashboard-veptron\pipeline\rosbags\Rosbag_Rute_03.bag'
+bag_loop = false
+bag_speed = 1.0
+perception_profile = "HighAccuracy"
+models_dir = 'D:\KULIAH SMT 7\MAGANG\dashboard-veptron\pipeline\models'
+rig_extrinsics_path = "config/rig_extrinsics.json"
+ego_glb_path = "assets/models/mevi3d.glb"
+recordings_dir = "recordings"
+recorder_mode = "Manual"
+recorder_rate_hz = 10

@@ -1,0 +1,88 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/veptron-core",
+    "crates/veptron-bag",
+    "crates/veptron-perception",
+    "crates/veptron-transport",
+    "crates/veptron-storage",
+    "crates/veptron-render",
+    "crates/veptron-ui",
+    "crates/veptron-app",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+authors = ["Muhammad Haidar Aly"]
+license = "MIT"
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+missing_debug_implementations = "warn"
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+dbg_macro = "deny"
+todo = "deny"
+unimplemented = "deny"
+
+[workspace.dependencies]
+# Internal workspace crates
+veptron-core = { path = "crates/veptron-core" }
+veptron-bag = { path = "crates/veptron-bag" }
+veptron-perception = { path = "crates/veptron-perception" }
+veptron-transport = { path = "crates/veptron-transport" }
+veptron-storage = { path = "crates/veptron-storage" }
+veptron-render = { path = "crates/veptron-render" }
+veptron-ui = { path = "crates/veptron-ui" }
+
+# Core serialization, error handling & logging
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+toml = "0.8"
+thiserror = "2"
+anyhow = "1"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+# Async & concurrency
+tokio = { version = "1", features = ["rt-multi-thread", "sync", "time", "macros", "io-util", "fs", "net"] }
+futures-util = "0.3"
+tokio-tungstenite = "0.26"
+base64 = "0.22"
+image = { version = "0.25", default-features = false, features = ["jpeg", "png", "webp"] }
+ureq = "3"
+rayon = "1"
+
+# Streaming ROS1 .bag v2.0
+byteorder = "1"
+lz4_flex = "0.11"
+
+# Zero-copy GPU data & 3D math/assets
+bytemuck = { version = "1", features = ["derive"] }
+glam = "0.34"
+gltf = "1.4"
+
+# Native GUI & wgpu rendering (shared exact versions across render, ui, app)
+egui = "0.38"
+egui-wgpu = "0.38"
+egui_extras = { version = "0.38", features = ["svg"] }
+eframe = { version = "0.38", default-features = false, features = ["wgpu", "default_fonts", "x11", "wayland"] }
+rfd = "0.15"
+
+# ONNX Runtime for real-time AI perception (TensorRT/CUDA on Jetson, DirectML/CUDA on Windows)
+ort = { version = "2.0.0-rc.10", features = ["cuda", "directml", "download-binaries"] }
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = "symbols"
+panic = "abort"
+
+[profile.dev.package."*"]
+opt-level = 2

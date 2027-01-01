@@ -1,0 +1,34 @@
+[package]
+name = "veptron-app"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "veptron"
+path = "src/main.rs"
+
+[lints]
+workspace = true
+
+[features]
+default = []
+jetson-trt = ["veptron-perception/tensorrt"]
+native-ros1 = ["veptron-transport/native-ros1"]
+
+[dependencies]
+veptron-core.workspace = true
+veptron-bag.workspace = true
+veptron-perception.workspace = true
+veptron-transport.workspace = true
+veptron-storage.workspace = true
+veptron-render.workspace = true
+veptron-ui.workspace = true
+eframe.workspace = true
+egui.workspace = true
+egui-wgpu.workspace = true
+anyhow.workspace = true
+image.workspace = true
+tracing.workspace = true
+tokio.workspace = true

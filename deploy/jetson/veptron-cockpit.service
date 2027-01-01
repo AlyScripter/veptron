@@ -1,0 +1,19 @@
+[Unit]
+Description=VEPTRON Autonomous Cockpit (Rust + wgpu + TensorRT FP16)
+After=graphical-session.target network.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/veptron
+Environment=DISPLAY=:0
+Environment=RUST_LOG=info,wgpu=warn,naga=warn,ort=warn
+Environment=WGPU_BACKEND=vulkan
+Environment=VEPTRON_TRT_CACHE_DIR=%h/.cache/veptron/trt
+ExecStart=%h/veptron/veptron
+Restart=on-failure
+RestartSec=3
+# Reserve >= 5 GB unified RAM on 8 GB Xavier NX for OS + ROS + CBF
+MemoryMax=3G
+
+[Install]
+WantedBy=graphical-session.target

@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=VEPTRON
+Comment=Real-time 3D LiDAR perception and telemetry cockpit for MEVI
+Exec=/home/jetson/veptron/veptron
+Path=/home/jetson/veptron
+Icon=/home/jetson/veptron/assets/images/logo-brin.webp
+Terminal=false
+Categories=Utility;Science;Robotics;
+StartupNotify=true

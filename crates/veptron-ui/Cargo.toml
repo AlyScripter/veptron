@@ -1,0 +1,20 @@
+[package]
+name = "veptron-ui"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+veptron-core.workspace = true
+veptron-render.workspace = true
+egui.workspace = true
+egui_extras.workspace = true
+glam.workspace = true
+image.workspace = true
+rfd.workspace = true
+serde.workspace = true
+serde_json.workspace = true

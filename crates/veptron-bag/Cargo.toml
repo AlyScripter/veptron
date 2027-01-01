@@ -1,0 +1,16 @@
+[package]
+name = "veptron-bag"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+veptron-core.workspace = true
+byteorder.workspace = true
+lz4_flex.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
